@@ -46,7 +46,7 @@ public class SurvivalRules {
     @SubscribeEvent
     public void onKnockback(LivingKnockBackEvent event) {
         EntityLivingBase target = event.getEntityLiving();
-        if (target instanceof net.minecraft.entity.passive.EntityBat) return;
+        if (target instanceof net.minecraft.entity.passive.EntityBat || (target.width <= 0.4F && target.height <= 0.6F)) return;
         event.setCanceled(true);
         int duration = 20 + target.world.rand.nextInt(21);
         target.addPotionEffect(new PotionEffect(MobEffects.SLOWNESS, duration, 1, false, false));
@@ -165,14 +165,15 @@ public class SurvivalRules {
 
     @SubscribeEvent
     public void onWorldTick(TickEvent.WorldTickEvent event) {
-        if (event.phase != TickEvent.Phase.END || event.world.isRemote || event.world.provider.getDimension() != 0) return;
+        int dimension = event.world.provider.getDimension();
+        if (event.phase != TickEvent.Phase.END || event.world.isRemote || (dimension != 0 && dimension != HELL_DIMENSION)) return;
         if (event.world.getTotalWorldTime() % 20L != 0L) return;
         HellState state = HellState.get(event.world);
         if (state.isConnected()) {
-            state.advance(20L);
+            if (dimension == 0) state.advance(20L);
             spawnInvasion(event.world, state);
         }
-        if (event.world.getTotalWorldTime() > 7200000L && event.world.rand.nextInt(360000) == 0
+        if (dimension == 0 && event.world.getTotalWorldTime() > 7200000L && event.world.rand.nextInt(360000) == 0
                 && !event.world.playerEntities.isEmpty()) {
             net.minecraft.entity.player.EntityPlayer player = event.world.playerEntities.get(event.world.rand.nextInt(event.world.playerEntities.size()));
             spawnNearPlayer(event.world, player, new com.pixsmod.entity.EntityPrizeSlime(event.world), false);
