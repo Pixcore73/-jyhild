@@ -57,6 +57,7 @@ public class SurvivalRules {
         if (!(event.getEntityLiving() instanceof EntityZombie) || event.getWorld().isRemote) return;
         EntityZombie zombie = (EntityZombie) event.getEntityLiving();
         if (zombie.world.rand.nextInt(180) != 0) return;
+        zombie.setCustomNameTag("Ancient Soldier");
         zombie.setItemStackToSlot(net.minecraft.inventory.EntityEquipmentSlot.HEAD, rusted(Items.IRON_HELMET, 0.22F));
         zombie.setItemStackToSlot(net.minecraft.inventory.EntityEquipmentSlot.CHEST, rusted(Items.IRON_CHESTPLATE, 0.22F));
         zombie.setItemStackToSlot(net.minecraft.inventory.EntityEquipmentSlot.LEGS, rusted(Items.IRON_LEGGINGS, 0.22F));
