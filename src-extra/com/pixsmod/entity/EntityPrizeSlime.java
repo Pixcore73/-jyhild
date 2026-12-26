@@ -10,7 +10,7 @@ import net.minecraft.world.World;
 public class EntityPrizeSlime extends EntitySlime {
  private int xpShare;
  public EntityPrizeSlime(World w){super(w);setSlimeSize(4,true);}
- @Override protected void initEntityAI(){super.initEntityAI();tasks.addTask(1,new FleePlayerAI(this));}
+ @Override protected void initEntityAI(){super.initEntityAI();tasks.addTask(0,new FleePlayerAI(this));}
  @Override public void onDeath(DamageSource cause){if(!world.isRemote&&getSlimeSize()>1){int n=2+rand.nextInt(3),base=55/n,rem=55%n;for(int i=0;i<n;i++){EntityPrizeSlime child=new EntityPrizeSlime(world);child.setSlimeSize(1,true);child.xpShare=base+(i<rem?1:0);child.setLocationAndAngles(posX+(rand.nextDouble()-0.5D),posY,posZ+(rand.nextDouble()-0.5D),rand.nextFloat()*360.0F,0.0F);world.spawnEntity(child);}setSlimeSize(1,false);}super.onDeath(cause);}
  @Override protected int getExperiencePoints(EntityPlayer player){return getSlimeSize()==1?xpShare:0;}
  @Override public void writeEntityToNBT(NBTTagCompound tag){super.writeEntityToNBT(tag);tag.setInteger("PrizeXP",xpShare);}
