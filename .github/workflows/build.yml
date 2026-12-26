@@ -18,10 +18,10 @@ jobs:
           distribution: temurin
           java-version: '8'
 
-      - name: Install Gradle 4.9
+      - name: Install Gradle 5.6.4
         uses: gradle/gradle-build-action@v2
         with:
-          gradle-version: '4.9'
+          gradle-version: '5.6.4'
 
       - name: Restore source archive
         shell: bash
@@ -30,9 +30,53 @@ jobs:
           test -f pixsmod/build.gradle
           echo "Restored $(find pixsmod/src -type f | wc -l) source/resource files"
 
-      - name: Prepare Forge workspace and compile
+      - name: Configure ForgeGradle 3 for the 1.12.2 userdev3 artifact
         working-directory: pixsmod
-        run: gradle --no-daemon setupDecompWorkspace build
+        shell: bash
+        run: |
+          cat > build.gradle <<'GRADLE'
+          buildscript {
+              repositories {
+                  maven { url = 'https://maven.minecraftforge.net/' }
+                  mavenCentral()
+                  jcenter()
+              }
+              dependencies {
+                  classpath 'net.minecraftforge.gradle:ForgeGradle:3.+'
+              }
+          }
+          apply plugin: 'net.minecraftforge.gradle'
+          apply plugin: 'java'
+
+          version = '0.1.0'
+          group = 'com.pixsmod'
+          archivesBaseName = 'PixsMod'
+          sourceCompatibility = targetCompatibility = '1.8'
+
+          minecraft {
+              mappings channel: 'snapshot', version: '20171003-1.12'
+          }
+
+          dependencies {
+              minecraft 'net.minecraftforge:forge:1.12.2-14.23.5.2860'
+          }
+
+          processResources {
+              inputs.property 'version', project.version
+              inputs.property 'mcversion', '1.12.2'
+              from(sourceSets.main.resources.srcDirs) {
+                  include 'mcmod.info'
+                  expand 'version': project.version, 'mcversion': '1.12.2'
+              }
+              from(sourceSets.main.resources.srcDirs) { exclude 'mcmod.info' }
+          }
+
+          jar.finalizedBy('reobfJar')
+          GRADLE
+
+      - name: Compile and reobfuscate mod
+        working-directory: pixsmod
+        run: gradle --no-daemon clean build
 
       - name: Upload mod JAR and build reports
         if: always()
