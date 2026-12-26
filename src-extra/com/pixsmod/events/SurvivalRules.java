@@ -140,7 +140,7 @@ public class SurvivalRules {
     }
 
     @SubscribeEvent
-    public void onRespawn(net.minecraftforge.event.entity.player.PlayerEvent.PlayerRespawnEvent event) {
+    public void onRespawn(net.minecraftforge.fml.common.gameevent.PlayerEvent.PlayerRespawnEvent event) {
         if (!(event.getEntity() instanceof EntityPlayerMP)) return;
         EntityPlayerMP player = (EntityPlayerMP) event.getEntity();
         WorldServer overworld = player.getServer().getWorld(0);
