@@ -32,7 +32,9 @@ public class PixsMod {
         ModItems.register();
         ModBlocks.register();
         ModEntities.register();
-        MinecraftForge.EVENT_BUS.register(new com.pixsmod.events.SurvivalRules());
+        com.pixsmod.events.SurvivalRules survivalRules = new com.pixsmod.events.SurvivalRules();
+        MinecraftForge.EVENT_BUS.register(survivalRules);
+        FMLCommonHandler.instance().bus().register(survivalRules);
         GameRegistry.registerWorldGenerator(new ModWorldGen(), 20);
         if (FMLCommonHandler.instance().getSide() == Side.CLIENT) {
             FMLCommonHandler.instance().bus().register(new com.pixsmod.client.ClientRules());
