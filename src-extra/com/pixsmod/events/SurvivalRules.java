@@ -227,7 +227,7 @@ public class SurvivalRules {
             if (!world.getBlockState(pos.down()).isSideSolid(world,pos.down(),net.minecraft.util.EnumFacing.UP)) continue;
             if (caveOnly && (world.getLight(pos)!=0 || world.canSeeSky(pos))) continue;
             entity.setLocationAndAngles(x+0.5D,y,z+0.5D,world.rand.nextFloat()*360.0F,0.0F);
-            if (entity instanceof EntityLivingBase) ((EntityLivingBase)entity).setAttackTarget(player);
+            if (entity instanceof net.minecraft.entity.EntityCreature) ((net.minecraft.entity.EntityCreature)entity).setAttackTarget(player);
             if (world.spawnEntity(entity)) return true;
         }
         entity.setDead();
