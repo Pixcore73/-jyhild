@@ -93,19 +93,24 @@ jobs:
         working-directory: pixsmod
         run: gradle --no-daemon clean build
 
-      - name: Dedicated server startup smoke test
+      - name: Dedicated Forge server startup smoke test
         working-directory: pixsmod
         shell: bash
         run: |
-          mkdir -p run
-          printf 'eula=true\n' > run/eula.txt
-          printf 'max-tick-time=-1\nview-distance=4\nspawn-monsters=false\n' > run/server.properties
+          mkdir -p smoke-server
+          cd smoke-server
+          curl -fsSL -o forge-installer.jar https://maven.minecraftforge.net/net/minecraftforge/forge/1.12.2-14.23.5.2860/forge-1.12.2-14.23.5.2860-installer.jar
+          java -jar forge-installer.jar --installServer
+          mkdir -p mods
+          cp ../build/libs/PixsMod-0.4.0.jar mods/
+          printf 'eula=true\n' > eula.txt
+          printf 'max-tick-time=-1\nview-distance=4\nspawn-monsters=false\n' > server.properties
           set +e
-          timeout 120s gradle --no-daemon runServer > ../server-smoke.log 2>&1
+          timeout 120s java -Xms1G -Xmx2G -jar forge-1.12.2-14.23.5.2860.jar nogui > ../server-smoke.log 2>&1
           code=$?
           set -e
           tail -n 120 ../server-smoke.log
-          grep -q 'Done (' ../server-smoke.log || { echo "Dedicated server did not reach ready state (exit $code)"; exit 1; }
+          grep -q 'Done (' ../server-smoke.log || { echo "Dedicated Forge server did not reach ready state (exit $code)"; exit 1; }
 
       - name: Upload mod JAR and build reports
         if: always()
