@@ -11,6 +11,7 @@ import net.minecraftforge.fml.common.FMLCommonHandler;
 import net.minecraftforge.fml.relauncher.Side;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.common.event.FMLInitializationEvent;
+import net.minecraftforge.fml.common.event.FMLServerStartingEvent;
 import net.minecraftforge.fml.common.event.FMLPreInitializationEvent;
 import net.minecraftforge.fml.common.registry.GameRegistry;
 import net.minecraftforge.common.MinecraftForge;
@@ -45,5 +46,23 @@ public class PixsMod {
     @Mod.EventHandler
     public void init(FMLInitializationEvent event) {
         ModItems.registerSmelting();
+    }
+
+    @Mod.EventHandler
+    public void serverStarting(FMLServerStartingEvent event) {
+        if (Boolean.getBoolean("pixsmod.smoketest")) {
+            DimensionManager.initDimension(HELL_DIMENSION);
+            net.minecraft.world.WorldServer hell = event.getServer().getWorld(HELL_DIMENSION);
+            hell.getChunkProvider().provideChunk(0, 0);
+            new com.pixsmod.entity.EntityHellDemon(hell).setDead();
+            new com.pixsmod.entity.EntityLivingFire(hell).setDead();
+            new com.pixsmod.entity.EntityMetalMan(hell).setDead();
+            new com.pixsmod.entity.EntityPearler(hell).setDead();
+            new com.pixsmod.entity.EntityPrizeSlime(hell).setDead();
+            new com.pixsmod.entity.EntityRedFish(hell).setDead();
+            new com.pixsmod.entity.EntityBrownFish(hell).setDead();
+            new com.pixsmod.entity.EntityArrowStalker(hell).setDead();
+            new com.pixsmod.entity.EntityLimitedSkeleton(hell).setDead();
+        }
     }
 }
