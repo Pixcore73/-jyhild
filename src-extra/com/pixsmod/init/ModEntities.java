@@ -36,6 +36,6 @@ public final class ModEntities {
         EntityRegistry.addSpawn(EntityRedFish.class,3,1,1,EnumCreatureType.MONSTER,all);
         EntityRegistry.addSpawn(EntityBrownFish.class,3,1,1,EnumCreatureType.MONSTER,all);
         EntityRegistry.addSpawn(EntityHellDemon.class,12,1,2,EnumCreatureType.MONSTER,Biomes.HELL);
-        EntityRegistry.addSpawn(EntityMetalMan.class,2,1,1,EnumCreatureType.MONSTER,Biome.HELL);
+        EntityRegistry.addSpawn(EntityMetalMan.class,2,1,1,EnumCreatureType.MONSTER,Biomes.HELL);
     }
 }
