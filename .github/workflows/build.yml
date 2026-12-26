@@ -149,6 +149,6 @@ jobs:
             pixsmod/build/libs/*.jar
             pixsmod/build/reports/**
             PixsMod-source-0.5.0.zip
-            pixsmod/server-smoke.log
+            server-smoke.log
           if-no-files-found: warn
           retention-days: 14
