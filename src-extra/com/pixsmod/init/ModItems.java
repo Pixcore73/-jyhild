@@ -2,13 +2,13 @@ package com.pixsmod.init;
 
 import com.pixsmod.PixsMod;
 import com.pixsmod.items.ItemMediumNugget;
+import com.pixsmod.items.MetalPickaxe;
+import com.pixsmod.items.MetalAxe;
 import net.minecraft.creativetab.CreativeTabs;
 import net.minecraft.init.SoundEvents;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemArmor;
-import net.minecraft.item.ItemAxe;
 import net.minecraft.item.ItemHoe;
-import net.minecraft.item.ItemPickaxe;
 import net.minecraft.item.ItemSpade;
 import net.minecraft.item.ItemStack;
 import net.minecraft.item.ItemSword;
@@ -69,9 +69,9 @@ public final class ModItems {
     }
 
     private static void addGear(String metal, Item.ToolMaterial tool, ItemArmor.ArmorMaterial armor) {
-        Item pick = new ItemPickaxe(tool);
+        Item pick = new MetalPickaxe(tool);
         Item shovel = new ItemSpade(tool);
-        Item axe = new ItemAxe(tool, 5.0F, -3.0F);
+        Item axe = new MetalAxe(tool, 5.0F, -3.0F);
         Item sword = new ItemSword(tool);
         Item hoe = new ItemHoe(tool);
         setItem(pick, metal + "_pickaxe", CreativeTabs.TOOLS);
