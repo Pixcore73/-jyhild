@@ -53,7 +53,7 @@ jobs:
           apply plugin: 'net.minecraftforge.gradle'
           apply plugin: 'java'
 
-          version = '0.4.0'
+          version = '0.5.0'
           group = 'com.pixsmod'
           archivesBaseName = 'PixsMod'
           sourceCompatibility = targetCompatibility = '1.8'
@@ -93,6 +93,34 @@ jobs:
         working-directory: pixsmod
         run: gradle --no-daemon clean build
 
+      - name: Package reproducible source project
+        working-directory: pixsmod
+        shell: bash
+        run: |
+          cat > README.md <<'EOF'
+          # PixsMod 0.5.0 — Minecraft 1.12.2 Forge
+
+          Build with Java 8 and Gradle 5.6.4:
+          - Windows: gradlew.bat clean build
+          - Linux/macOS: ./gradlew clean build
+
+          The build produces build/libs/PixsMod-0.5.0.jar. The CI pipeline also starts a standalone Forge 1.12.2 server, loads the mod, initializes the custom Hell dimension, generates a Hell chunk, and constructs every custom mob as a smoke test.
+
+          ## Implemented systems
+          - Copper, silver, lead, iron and gold ore-nugget progression; medium nuggets smelt to four ordinary nuggets.
+          - Copper, silver and lead tool/armor sets with generated 16px pixel-art textures and recipes.
+          - Stone pickaxe, shovel, sword and hoe recipes disabled; stone axe remains.
+          - Hard difficulty lock, Moody gamma enforcement, altered knockback, limited-ammo skeletons, ancient soldier zombies, and zombie block breaking.
+          - Custom portalless Hell dimension, mineable Hell bedrock and bedrock ores, sulfur deposits and sulfur fire.
+          - Hell respawn/escape loop, connection-gated staged invasion, Hell demons, Living Fire, Arrow, Metal Men, Pearler, Prize Slime, Red Fish and Brown Fish.
+
+          ## Known vanilla-engine constraint
+          Hell is a separate Nether-like dimension entered through a mined bedrock shaft. It is not literally 500–1000 blocks below the Overworld: unmodified Minecraft 1.12.2 has a fixed 256-block world height, and this build does not include a risky global chunk-height coremod.
+          EOF
+          gradle wrapper --gradle-version 5.6.4
+          cd ..
+          zip -qr PixsMod-source-0.5.0.zip pixsmod/src pixsmod/build.gradle pixsmod/gradle.properties pixsmod/settings.gradle pixsmod/gradlew pixsmod/gradlew.bat pixsmod/gradle pixsmod/README.md src-extra archive .github/workflows
+
       - name: Dedicated Forge server startup smoke test
         working-directory: pixsmod
         shell: bash
@@ -102,7 +130,7 @@ jobs:
           curl -fsSL -o forge-installer.jar https://maven.minecraftforge.net/net/minecraftforge/forge/1.12.2-14.23.5.2860/forge-1.12.2-14.23.5.2860-installer.jar
           java -jar forge-installer.jar --installServer
           mkdir -p mods
-          cp ../build/libs/PixsMod-0.4.0.jar mods/
+          cp ../build/libs/PixsMod-0.5.0.jar mods/
           printf 'eula=true\n' > eula.txt
           printf 'max-tick-time=-1\nview-distance=4\nspawn-monsters=false\n' > server.properties
           set +e
@@ -120,5 +148,7 @@ jobs:
           path: |
             pixsmod/build/libs/*.jar
             pixsmod/build/reports/**
+            PixsMod-source-0.5.0.zip
+            pixsmod/server-smoke.log
           if-no-files-found: warn
           retention-days: 14
