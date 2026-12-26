@@ -102,13 +102,13 @@ public class SurvivalRules {
                             ModBlocks.BEDROCK_LEAD_ORE, ModBlocks.BEDROCK_IRON_ORE, ModBlocks.BEDROCK_GOLD_ORE};
                     replacement = ores[random.nextInt(ores.length)];
                 }
-                world.setBlockState(pos, replacement.getDefaultState(), 2);
+                chunk.setBlockState(pos, replacement.getDefaultState());
             }
             if (dim == HELL_DIMENSION) {
                 for (int y=123; y<=127; y++) {
                     BlockPos pos = new BlockPos((chunk.x << 4)+x, y, (chunk.z << 4)+z);
                     if (chunk.getBlockState(pos).getBlock() == Blocks.BEDROCK)
-                        world.setBlockState(pos, ModBlocks.HELL_BEDROCK.getDefaultState(), 2);
+                        chunk.setBlockState(pos, ModBlocks.HELL_BEDROCK.getDefaultState());
                 }
             }
         }
