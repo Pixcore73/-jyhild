@@ -141,8 +141,8 @@ public class SurvivalRules {
 
     @SubscribeEvent
     public void onRespawn(net.minecraftforge.fml.common.gameevent.PlayerEvent.PlayerRespawnEvent event) {
-        if (!(event.getEntity() instanceof EntityPlayerMP)) return;
-        EntityPlayerMP player = (EntityPlayerMP) event.getEntity();
+        if (!(event.player instanceof EntityPlayerMP)) return;
+        EntityPlayerMP player = (EntityPlayerMP) event.player;
         WorldServer overworld = player.getServer().getWorld(0);
         WorldServer hell = player.getServer().getWorld(HELL_DIMENSION);
         if (hell == null) return;
