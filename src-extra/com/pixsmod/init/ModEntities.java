@@ -7,6 +7,7 @@ import net.minecraft.entity.EnumCreatureType;
 import net.minecraft.entity.monster.EntitySkeleton;
 import net.minecraft.util.ResourceLocation;
 import net.minecraft.world.biome.Biome;
+import net.minecraft.init.Biomes;
 import net.minecraftforge.fml.common.registry.EntityRegistry;
 
 public final class ModEntities {
@@ -34,7 +35,7 @@ public final class ModEntities {
         EntityRegistry.addSpawn(EntityLimitedSkeleton.class,100,1,4,EnumCreatureType.MONSTER,all);
         EntityRegistry.addSpawn(EntityRedFish.class,3,1,1,EnumCreatureType.MONSTER,all);
         EntityRegistry.addSpawn(EntityBrownFish.class,3,1,1,EnumCreatureType.MONSTER,all);
-        EntityRegistry.addSpawn(EntityHellDemon.class,12,1,2,EnumCreatureType.MONSTER,Biome.HELL);
+        EntityRegistry.addSpawn(EntityHellDemon.class,12,1,2,EnumCreatureType.MONSTER,Biomes.HELL);
         EntityRegistry.addSpawn(EntityMetalMan.class,2,1,1,EnumCreatureType.MONSTER,Biome.HELL);
     }
 }
