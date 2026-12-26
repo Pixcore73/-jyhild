@@ -15,7 +15,7 @@ public class BlockSulfurFire extends Block {
     }
     @Override public boolean isOpaqueCube(IBlockState state) { return false; }
     @Override public boolean isFullCube(IBlockState state) { return false; }
-    @Override public void onEntityCollision(World world, BlockPos pos, IBlockState state, Entity entity) {
+    @Override public void onEntityCollidedWithBlock(World world, BlockPos pos, IBlockState state, Entity entity) {
         if (!world.isRemote) entity.setFire(4);
     }
     @Override public void updateTick(World world, BlockPos pos, IBlockState state, Random rand) {
