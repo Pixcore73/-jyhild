@@ -15,7 +15,7 @@ public final class ModEntities {
         ResourceLocation id = new ResourceLocation(PixsMod.MODID, "limited_skeleton");
         EntityRegistry.registerModEntity(id, EntityLimitedSkeleton.class, "limited_skeleton", 1,
                 PixsMod.INSTANCE, 64, 3, true);
-        Biome[] biomes = Biome.REGISTRY.getValues().toArray(new Biome[0]);
+        Biome[] biomes = Biome.REGISTRY.getKeys().stream().map(Biome.REGISTRY::getObject).toArray(Biome[]::new);
         EntityRegistry.removeSpawn(EntitySkeleton.class, EnumCreatureType.MONSTER, biomes);
         EntityRegistry.addSpawn(EntityLimitedSkeleton.class, 100, 1, 4, EnumCreatureType.MONSTER, biomes);
     }
