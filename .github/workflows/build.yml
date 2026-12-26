@@ -60,6 +60,16 @@ jobs:
 
           minecraft {
               mappings channel: 'snapshot', version: '20171003-1.12'
+              runs {
+                  server {
+                      workingDirectory project.file('run')
+                      property 'forge.logging.console.level', 'info'
+                      mods {
+                          pixsmod { source sourceSets.main }
+                      }
+                      args 'nogui'
+                  }
+              }
           }
 
           dependencies {
@@ -82,6 +92,20 @@ jobs:
       - name: Compile and reobfuscate mod
         working-directory: pixsmod
         run: gradle --no-daemon clean build
+
+      - name: Dedicated server startup smoke test
+        working-directory: pixsmod
+        shell: bash
+        run: |
+          mkdir -p run
+          printf 'eula=true\n' > run/eula.txt
+          printf 'max-tick-time=-1\nview-distance=4\nspawn-monsters=false\n' > run/server.properties
+          set +e
+          timeout 120s gradle --no-daemon runServer > ../server-smoke.log 2>&1
+          code=$?
+          set -e
+          tail -n 120 ../server-smoke.log
+          grep -q 'Done (' ../server-smoke.log || { echo "Dedicated server did not reach ready state (exit $code)"; exit 1; }
 
       - name: Upload mod JAR and build reports
         if: always()
