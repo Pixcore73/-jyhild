@@ -29,6 +29,7 @@ jobs:
           cat archive/part*.b64 | base64 --decode | tar -xz
           test -f pixsmod/build.gradle
           echo "Restored $(find pixsmod/src -type f | wc -l) source/resource files"
+          sed -i 's/net.minecraft.world.chunk.IChunkGenerator/net.minecraft.world.gen.IChunkGenerator/' pixsmod/src/main/java/com/pixsmod/world/ModWorldGen.java
 
       - name: Configure ForgeGradle 3 for the 1.12.2 userdev3 artifact
         working-directory: pixsmod
