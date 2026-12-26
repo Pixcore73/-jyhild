@@ -106,7 +106,7 @@ jobs:
           printf 'eula=true\n' > eula.txt
           printf 'max-tick-time=-1\nview-distance=4\nspawn-monsters=false\n' > server.properties
           set +e
-          timeout 120s java -Xms1G -Xmx2G -jar forge-1.12.2-14.23.5.2860.jar nogui > ../server-smoke.log 2>&1
+          timeout 120s java -Dpixsmod.smoketest=true -Xms1G -Xmx2G -jar forge-1.12.2-14.23.5.2860.jar nogui > ../server-smoke.log 2>&1
           code=$?
           set -e
           tail -n 120 ../server-smoke.log
