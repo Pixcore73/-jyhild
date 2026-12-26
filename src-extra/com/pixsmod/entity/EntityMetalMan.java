@@ -19,12 +19,12 @@ import net.minecraft.world.World;
 public class EntityMetalMan extends EntityMob {
  public static final int IRON=0,COPPER=1,GOLD=2,SILVER=3,LEAD=4;
  private int metalType=IRON; private BlockPos mining; private int mineProgress,soundCooldown;
- public EntityMetalMan(World w){super(w);setSize(0.95F,2.65F);setHeldItem(EnumHand.MAIN_HAND,new ItemStack(Items.IRON_SWORD));setDropChance(net.minecraft.inventory.EntityEquipmentSlot.MAINHAND,0.0F);}
+ public EntityMetalMan(World w){super(w);this.isImmuneToFire=true;setSize(0.95F,2.65F);setHeldItem(EnumHand.MAIN_HAND,new ItemStack(Items.IRON_SWORD));setDropChance(net.minecraft.inventory.EntityEquipmentSlot.MAINHAND,0.0F);}
  @Override protected void initEntityAI(){tasks.addTask(0,new EntityAISwimming(this));tasks.addTask(2,new EntityAIAttackMelee(this,0.8D,false));tasks.addTask(5,new EntityAIWander(this,0.45D));tasks.addTask(6,new EntityAIWatchClosest(this,EntityPlayer.class,18.0F));tasks.addTask(7,new EntityAILookIdle(this));targetTasks.addTask(1,new EntityAIHurtByTarget(this,false));targetTasks.addTask(2,new EntityAINearestAttackableTarget<EntityPlayer>(this,EntityPlayer.class,true));}
  @Override protected void applyEntityAttributes(){super.applyEntityAttributes();getEntityAttribute(SharedMonsterAttributes.MAX_HEALTH).setBaseValue(100.0D);getEntityAttribute(SharedMonsterAttributes.MOVEMENT_SPEED).setBaseValue(0.12D);getEntityAttribute(SharedMonsterAttributes.ATTACK_DAMAGE).setBaseValue(20.0D);getEntityAttribute(SharedMonsterAttributes.FOLLOW_RANGE).setBaseValue(48.0D);getEntityAttribute(SharedMonsterAttributes.KNOCKBACK_RESISTANCE).setBaseValue(1.0D);}
  public int getMetalType(){return metalType;}
  public void setMetalType(int type){metalType=Math.max(IRON,Math.min(LEAD,type));double hp=metalType==LEAD?65.0D:(metalType==GOLD?70.0D:(metalType==COPPER?82.0D:100.0D));getEntityAttribute(SharedMonsterAttributes.MAX_HEALTH).setBaseValue(hp);setHealth((float)hp);setHeldItem(EnumHand.MAIN_HAND,new ItemStack(metalType==LEAD?Items.IRON_AXE:Items.IRON_SWORD));}
- @Override public boolean isImmuneToFire(){return true;}
+ 
  @Override public boolean canBreatheUnderwater(){return true;}
  @Override public void fall(float distance,float multiplier){}
  @Override public boolean attackEntityFrom(DamageSource source,float amount){if(source==DamageSource.IN_WALL)return false;if(source.getTrueSource() instanceof EntityPlayer && !(source.isExplosion()))amount*=0.65F;return super.attackEntityFrom(source,amount);}
