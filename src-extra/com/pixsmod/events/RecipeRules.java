@@ -2,6 +2,7 @@ package com.pixsmod.events;
 
 import com.pixsmod.PixsMod;
 import net.minecraft.init.Items;
+import net.minecraft.init.Blocks;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 import net.minecraft.item.crafting.IRecipe;
@@ -30,7 +31,7 @@ public final class RecipeRules {
     private static void replaceWithBarrierRecipe(IForgeRegistryModifiable<IRecipe> registry,String name,Item result,int width,int height) {
         ResourceLocation id=new ResourceLocation("minecraft",name);
         registry.remove(id);
-        NonNullList<Ingredient> ingredients=NonNullList.withSize(width*height,Ingredient.fromItems(Items.BARRIER));
+        NonNullList<Ingredient> ingredients=NonNullList.withSize(width*height,Ingredient.fromItems(Item.getItemFromBlock(Blocks.BARRIER)));
         ShapedRecipes disabled=new ShapedRecipes("pixsmod_disabled",width,height,ingredients,new ItemStack(result));
         disabled.setRegistryName(id);
         registry.register(disabled);
