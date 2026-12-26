@@ -166,7 +166,86 @@ public class SurvivalRules {
         if (event.phase != TickEvent.Phase.END || event.world.isRemote || event.world.provider.getDimension() != 0) return;
         if (event.world.getTotalWorldTime() % 20L != 0L) return;
         HellState state = HellState.get(event.world);
-        if (state.isConnected()) state.advance(20L);
+        if (state.isConnected()) {
+            state.advance(20L);
+            spawnInvasion(event.world, state);
+        }
+        if (event.world.getTotalWorldTime() > 7200000L && event.world.rand.nextInt(360000) == 0
+                && !event.world.playerEntities.isEmpty()) {
+            net.minecraft.entity.player.EntityPlayer player = event.world.playerEntities.get(event.world.rand.nextInt(event.world.playerEntities.size()));
+            spawnNearPlayer(event.world, player, new com.pixsmod.entity.EntityPrizeSlime(event.world), false);
+        }
+    }
+
+    @SubscribeEvent
+    public void onHellMobCheck(LivingSpawnEvent.CheckSpawn event) {
+        if (event.getWorld().isRemote) return;
+        int dim = event.getWorld().provider.getDimension();
+        if ((event.getEntityLiving() instanceof com.pixsmod.entity.EntityHellDemon
+                || event.getEntityLiving() instanceof com.pixsmod.entity.EntityMetalMan)
+                && dim == HELL_DIMENSION && !HellState.get(event.getWorld()).isConnected()) {
+            event.setCanceled(true);
+        }
+    }
+
+    private void spawnInvasion(net.minecraft.world.World world, HellState state) {
+        int stage = state.getInvasionStage();
+        if (stage <= 0) return;
+        float multiplier = state.getDemonSpawnMultiplier();
+        for (net.minecraft.entity.player.EntityPlayer player : world.playerEntities) {
+            BlockPos playerPos = player.getPosition();
+            boolean dark = world.getLight(playerPos) == 0 && !world.canSeeSky(playerPos);
+            float rate = multiplier * (dark ? 1.5F : 1.0F);
+            if (world.rand.nextFloat() < 0.00035F * rate)
+                spawnNearPlayer(world, player, new com.pixsmod.entity.EntityHellDemon(world), false);
+            if (dark && stage >= 1 && world.rand.nextFloat() < 0.00075F * rate)
+                spawnArrowNearPlayer(world, player);
+            if (stage >= 2 && world.rand.nextFloat() < 0.00045F * rate)
+                spawnNearPlayer(world, player, new com.pixsmod.entity.EntityLivingFire(world), false);
+            if (stage >= 3 && world.rand.nextFloat() < 0.00028F * rate) {
+                com.pixsmod.entity.EntityMetalMan man = new com.pixsmod.entity.EntityMetalMan(world);
+                man.setMetalType(world.rand.nextInt(5));
+                spawnNearPlayer(world, player, man, false);
+            }
+            if (stage >= 4 && world.rand.nextFloat() < 0.00018F * rate)
+                spawnNearPlayer(world, player, new com.pixsmod.entity.EntityPearler(world), false);
+            if (dark && world.rand.nextFloat() < 0.00012F * rate) {
+                net.minecraft.entity.monster.EntityBlaze blaze = new net.minecraft.entity.monster.EntityBlaze(world);
+                spawnNearPlayer(world, player, blaze, false);
+            }
+        }
+    }
+
+    private boolean spawnNearPlayer(net.minecraft.world.World world, net.minecraft.entity.player.EntityPlayer player,
+                                    net.minecraft.entity.Entity entity, boolean caveOnly) {
+        for (int i=0; i<16; i++) {
+            int x=(int)Math.floor(player.posX)+world.rand.nextInt(25)-12;
+            int y=Math.max(2,Math.min(250,(int)Math.floor(player.posY)+world.rand.nextInt(9)-4));
+            int z=(int)Math.floor(player.posZ)+world.rand.nextInt(25)-12;
+            BlockPos pos=new BlockPos(x,y,z);
+            if (!world.isAirBlock(pos) || !world.isAirBlock(pos.up())) continue;
+            if (!world.getBlockState(pos.down()).isSideSolid(world,pos.down(),net.minecraft.util.EnumFacing.UP)) continue;
+            if (caveOnly && (world.getLight(pos)!=0 || world.canSeeSky(pos))) continue;
+            entity.setLocationAndAngles(x+0.5D,y,z+0.5D,world.rand.nextFloat()*360.0F,0.0F);
+            if (entity instanceof EntityLivingBase) ((EntityLivingBase)entity).setAttackTarget(player);
+            if (world.spawnEntity(entity)) return true;
+        }
+        entity.setDead();
+        return false;
+    }
+
+    private void spawnArrowNearPlayer(net.minecraft.world.World world, net.minecraft.entity.player.EntityPlayer player) {
+        for (int i=0;i<20;i++) {
+            int x=(int)Math.floor(player.posX)+world.rand.nextInt(33)-16;
+            int y=Math.max(2,Math.min(250,(int)Math.floor(player.posY)+world.rand.nextInt(17)-8));
+            int z=(int)Math.floor(player.posZ)+world.rand.nextInt(33)-16;
+            BlockPos pos=new BlockPos(x,y,z);
+            if (!world.isAirBlock(pos) || world.getLight(pos)!=0 || world.canSeeSky(pos)) continue;
+            com.pixsmod.entity.EntityArrowStalker arrow=new com.pixsmod.entity.EntityArrowStalker(world);
+            arrow.setPosition(x+0.5D,y+0.5D,z+0.5D);
+            world.spawnEntity(arrow);
+            return;
+        }
     }
 
     private static class ZombieBreakBlocksAI extends net.minecraft.entity.ai.EntityAIBase {
