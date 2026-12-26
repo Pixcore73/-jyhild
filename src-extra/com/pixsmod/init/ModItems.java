@@ -34,6 +34,7 @@ public final class ModItems {
     public static final Item SILVER_INGOT = material("silver_ingot");
     public static final Item LEAD_INGOT = material("lead_ingot");
     public static final Item BEDROCK_FRAGMENT = material("bedrock_fragment");
+    public static final Item IRON_CHUNK = material("iron_chunk");
 
     public static final Item.ToolMaterial COPPER_TOOL = EnumHelper.addToolMaterial("PIX_COPPER", 2, 180, 5.0F, 2.0F, 10);
     public static final Item.ToolMaterial SILVER_TOOL = EnumHelper.addToolMaterial("PIX_SILVER", 2, 260, 6.0F, 2.5F, 18);
@@ -116,7 +117,7 @@ public final class ModItems {
         addGear("lead", LEAD_TOOL, LEAD_ARMOR);
         event.getRegistry().registerAll(MEDIUM_COPPER, MEDIUM_SILVER, MEDIUM_LEAD, MEDIUM_IRON, MEDIUM_GOLD,
                 COPPER_NUGGET, SILVER_NUGGET, LEAD_NUGGET, IRON_NUGGET, GOLD_NUGGET,
-                COPPER_INGOT, SILVER_INGOT, LEAD_INGOT, BEDROCK_FRAGMENT);
+                COPPER_INGOT, SILVER_INGOT, LEAD_INGOT, BEDROCK_FRAGMENT, IRON_CHUNK);
         event.getRegistry().registerAll(METAL_GEAR);
     }
 
