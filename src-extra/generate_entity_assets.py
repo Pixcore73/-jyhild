@@ -60,3 +60,13 @@ for name,base,hi,dark in [('red_fish',(145,35,29),(220,83,64),(67,17,20)),('brow
  png(os.path.join(R,'assets/pixsmod/textures/entity',name+'.png'),64,32,p)
 with open(os.path.join(R,'assets/pixsmod/lang/en_us.lang'),'a') as f:
  f.write('\nentity.pixsmod.hell_demon.name=Hell Demon\nentity.pixsmod.living_fire.name=Living Fire\nentity.pixsmod.metal_man.name=Metal Man\nentity.pixsmod.pearler.name=Pearler\nentity.pixsmod.prize_slime.name=Prize Slime\nentity.pixsmod.red_fish.name=Red Fish\nentity.pixsmod.brown_fish.name=Brown Fish\nentity.pixsmod.arrow_stalker.name=Arrow\n')
+
+# iron chunk icon and model
+p=can(16,16)
+rect(p,3,7,13,12,(54,59,64)); rect(p,4,6,12,11,(142,149,155)); rect(p,6,5,11,9,(205,211,215))
+png(os.path.join(R,'assets/pixsmod/textures/items/iron_chunk.png'),16,16,p)
+os.makedirs(os.path.join(R,'assets/pixsmod/models/item'),exist_ok=True)
+with open(os.path.join(R,'assets/pixsmod/models/item/iron_chunk.json'),'w') as f:
+ import json
+ json.dump({'parent':'item/generated','textures':{'layer0':'pixsmod:items/iron_chunk'}},f,indent=2)
+with open(os.path.join(R,'assets/pixsmod/lang/en_us.lang'),'a') as f: f.write('item.iron_chunk.name=Iron Chunk\\n')
