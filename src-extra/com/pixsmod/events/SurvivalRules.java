@@ -112,6 +112,7 @@ public class SurvivalRules {
                 }
             }
         }
+        chunk.markDirty();
     }
 
     @SubscribeEvent
