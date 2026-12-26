@@ -32,6 +32,7 @@ jobs:
           cp -R src-extra/com/pixsmod/. pixsmod/src/main/java/com/pixsmod/
           cat src-extra/assets/pixsmod/lang/extra_en_us.lang >> pixsmod/src/main/resources/assets/pixsmod/lang/en_us.lang
           python3 src-extra/generate_assets.py pixsmod/src/main/resources
+          python3 src-extra/generate_hell_assets.py pixsmod/src/main/resources
 
       - name: Configure ForgeGradle 3 for the 1.12.2 userdev3 artifact
         working-directory: pixsmod
@@ -51,7 +52,7 @@ jobs:
           apply plugin: 'net.minecraftforge.gradle'
           apply plugin: 'java'
 
-          version = '0.2.0'
+          version = '0.3.0'
           group = 'com.pixsmod'
           archivesBaseName = 'PixsMod'
           sourceCompatibility = targetCompatibility = '1.8'
