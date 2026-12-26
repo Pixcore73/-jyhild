@@ -67,3 +67,8 @@ for m,pal in M.items():
  for k,(pattern,key) in rec.items():
   write(os.path.join(R,'assets/pixsmod/recipes',m+'_'+k+'.json'),{'type':'minecraft:crafting_shaped','pattern':pattern,'key':key,'result':{'item':'pixsmod:'+m+'_'+k}})
 with open(os.path.join(R,'assets/pixsmod/lang/en_us.lang'),'a') as f: f.write('\n'+'\n'.join(lang)+'\n')
+
+# Iron and gold medium nuggets refine through the same ordinary-nugget economy.
+for metal,vanilla_ingot in [('iron','iron_ingot'),('gold','gold_ingot')]:
+ write(os.path.join(R,'assets/pixsmod/recipes',metal+'_ingot.json'),{'type':'minecraft:crafting_shaped','pattern':['NNN','NNN','NNN'],'key':{'N':{'item':'pixsmod:'+metal+'_nugget'}},'result':{'item':'minecraft:'+vanilla_ingot}})
+ write(os.path.join(R,'assets/pixsmod/recipes',metal+'_nuggets.json'),{'type':'minecraft:crafting_shapeless','ingredients':[{'item':'minecraft:'+vanilla_ingot}],'result':{'item':'pixsmod:'+metal+'_nugget','count':9}})
