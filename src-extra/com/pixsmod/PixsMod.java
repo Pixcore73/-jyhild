@@ -21,7 +21,7 @@ public class PixsMod {
     public static PixsMod INSTANCE;
     public static final String MODID = "pixsmod";
     public static final String NAME = "PixsMod";
-    public static final String VERSION = "0.4.0";
+    public static final String VERSION = "0.5.0";
     public static final int HELL_DIMENSION = 7;
     public static DimensionType HELL_TYPE;
 
